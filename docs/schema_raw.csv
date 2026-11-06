@@ -1,0 +1,26 @@
+field,type,name
+sr_num,text,SR ID
+created,calendar_date,Opened
+closed,calendar_date,Closed
+sr_stat_id,text,Status
+department,text,Department
+sr_area,text,Area
+sr_sub_area,text,Sub-Area
+faq_ques_text,text,Attached Solution (Topic)
+x_sla,number,Attached Solution SLA Days
+x_city,text,City
+x_state,text,State
+x_zipcode,text,Zip Code
+sr_subtype_cd,text,Source
+x_electiondist,text,Election District
+x_mdstatedist,text,Maryland State District
+x_congdist,text,Congressional District
+x_cong_memb,text,Congressional Member
+x_councildist,text,Council District
+x_councilmbr,text,Council Member Name
+last_upd,calendar_date,Changed Date
+number_of_days_open,number,# of Days Open
+within_sla_window,text,Within SLA Windows
+sla_yes,text,SLA Yes
+sla_no,text,SLA No
+sr_type,text,Request Type
