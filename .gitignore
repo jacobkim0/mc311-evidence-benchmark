@@ -1,0 +1,9 @@
+# secrets
+.env
+*.key
+# raw / potentially identifying data
+data/raw/
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
