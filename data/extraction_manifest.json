@@ -1,0 +1,42 @@
+{
+  "dataset_id": "xtyh-brr2",
+  "endpoint": "https://data.montgomerycountymd.gov/resource/xtyh-brr2.json",
+  "extracted_at_utc": "2026-11-15T03:26:54+00:00",
+  "query": {
+    "$select": "sr_num,created,closed,sr_stat_id,department,sr_area,sr_sub_area,sr_type,sr_subtype_cd,x_councildist,number_of_days_open,within_sla_window,x_sla",
+    "$where": "created >= '2023-01-01T00:00:00' AND created < '2025-01-01T00:00:00'",
+    "$order": ":id",
+    "page_size": 50000
+  },
+  "period": {
+    "start_inclusive": "2023-01-01T00:00:00",
+    "end_exclusive": "2025-01-01T00:00:00"
+  },
+  "expected_rows_server": 1070366,
+  "rows_downloaded": 1070366,
+  "duplicate_sr_num": 0,
+  "fields_retained": [
+    "sr_num",
+    "created",
+    "closed",
+    "sr_stat_id",
+    "department",
+    "sr_area",
+    "sr_sub_area",
+    "sr_type",
+    "sr_subtype_cd",
+    "x_councildist",
+    "number_of_days_open",
+    "within_sla_window",
+    "x_sla"
+  ],
+  "output_file": "data/raw/mc311_2023_2024.parquet",
+  "output_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+  "app_token_used": true,
+  "code_git_commit": "b6ac2b4a4b5fc27e313acfec836a5eb248a4b6b8",
+  "versions": {
+    "python": "3.11.18",
+    "pandas": "3.1.1",
+    "requests": "2.34.2"
+  }
+}
