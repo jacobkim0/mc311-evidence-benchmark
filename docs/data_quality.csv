@@ -1,0 +1,14 @@
+check,rows_flagged,pct_of_rows
+duplicate sr_num,0,0.0
+created missing / unparseable,0,0.0
+created outside 2023-2024,0,0.0
+closed before created,0,0.0
+status Closed but no closed date,0,0.0
+status In Progress but has closed date,0,0.0
+negative number_of_days_open,0,0.0
+days_open differs from closed-created by >1 day,230504,21.535
+sr_area missing,13007,1.215
+sr_sub_area missing,274875,25.68
+sr_subtype_cd (source) missing,4,0.0
+x_councildist missing,573408,53.571
+x_sla missing,159,0.015
