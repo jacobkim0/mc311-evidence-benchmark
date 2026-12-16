@@ -1,0 +1,1856 @@
+[
+  {
+    "case_id": "MC311_001",
+    "track": "A",
+    "packet_id": "P01_totals_by_year",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "MC311 handled 535,371 service requests opened in 2024, slightly more than the 534,995 opened in 2023.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 535371
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 534995
+        },
+        {
+          "type": "compare",
+          "left_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "right_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": "greater"
+        }
+      ]
+    },
+    "reference_value": {
+      "2023": 534995,
+      "2024": 535371
+    },
+    "reference_explanation": "2024: 535,371; 2023: 534,995; 2024 is higher.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_002",
+    "track": "A",
+    "packet_id": "P01_totals_by_year",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "MC311 handled 553,371 service requests opened in 2024.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "count_changed",
+    "check": {
+      "type": "value",
+      "path": [
+        "requests_by_year",
+        "2024"
+      ],
+      "claimed": 553371
+    },
+    "reference_value": 535371,
+    "reference_explanation": "The evidence shows 535,371 requests in 2024, not 553,371.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_003",
+    "track": "A",
+    "packet_id": "P02_category_groups_2023",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Solid Waste made up 32.6% of all requests opened in 2023.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_group",
+        "Solid Waste"
+      ],
+      "den_path": [
+        "requests_in_year"
+      ],
+      "claimed_pct": 32.6
+    },
+    "reference_value": 32.64,
+    "reference_explanation": "174,622 / 534,995 = 32.64%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_004",
+    "track": "A",
+    "packet_id": "P03_category_groups_2024",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Solid Waste made up 32.8% of all requests opened in 2024.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_group",
+        "Solid Waste"
+      ],
+      "den_path": [
+        "requests_in_year"
+      ],
+      "claimed_pct": 32.8
+    },
+    "reference_value": 32.85,
+    "reference_explanation": "175,863 / 535,371 = 32.85%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_005",
+    "track": "A",
+    "packet_id": "P03_category_groups_2024",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Solid Waste accounted for 16.4% of all requests opened in 2024.",
+    "expected_label": "contradicted",
+    "error_type": "denominator_mismatch",
+    "transformation": "two_year_denominator",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_group",
+        "Solid Waste"
+      ],
+      "den_path": [
+        "requests_in_year"
+      ],
+      "claimed_pct": 16.4
+    },
+    "reference_value": 32.85,
+    "reference_explanation": "16.4% divides 2024 Solid Waste requests by the 2023-2024 total (1,070,366). Of 2024 requests it is 175,863 / 535,371 = 32.85%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_006",
+    "track": "A",
+    "packet_id": "P04_change_solid_waste",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Solid Waste rose 0.7% from 2023 (174,622) to 2024 (175,863).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": 0.7
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 174622
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 175863
+        }
+      ]
+    },
+    "reference_value": 0.71,
+    "reference_explanation": "(175,863 / 174,622 - 1) x 100 = +0.71%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_007",
+    "track": "A",
+    "packet_id": "P04_change_solid_waste",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Solid Waste received 174,622 requests in 2024.",
+    "expected_label": "contradicted",
+    "error_type": "temporal_mismatch",
+    "transformation": "year_swapped",
+    "check": {
+      "type": "value",
+      "path": [
+        "requests_by_year",
+        "2024"
+      ],
+      "claimed": 174622
+    },
+    "reference_value": 175863,
+    "reference_explanation": "174,622 is the 2023 count; 2024 was 175,863.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_008",
+    "track": "A",
+    "packet_id": "P04_change_solid_waste",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Trash and recycling are Montgomery County residents' top concern, since Solid Waste is the largest category of MC311 requests.",
+    "expected_label": "insufficient_evidence",
+    "error_type": "unsupported_generalization",
+    "transformation": "volume_as_opinion",
+    "check": {
+      "type": "not_calculable",
+      "reason": "Request counts do not measure residents' concerns or priorities."
+    },
+    "reference_value": null,
+    "reference_explanation": "The packet counts requests assigned to Solid Waste; it contains no information about residents' concerns, and requests are not residents.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_009",
+    "track": "A",
+    "packet_id": "P05_change_transit",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Transit fell 4.3% from 2023 (27,707) to 2024 (26,516).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": -4.3
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 27707
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 26516
+        }
+      ]
+    },
+    "reference_value": -4.3,
+    "reference_explanation": "(26,516 / 27,707 - 1) x 100 = -4.30%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_010",
+    "track": "A",
+    "packet_id": "P06_change_tree_maintenance",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Tree Maintenance fell 4.4% from 2023 (18,223) to 2024 (17,430).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": -4.4
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 18223
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 17430
+        }
+      ]
+    },
+    "reference_value": -4.35,
+    "reference_explanation": "(17,430 / 18,223 - 1) x 100 = -4.35%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_011",
+    "track": "A",
+    "packet_id": "P07_change_highway_services",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Highway Services rose 13.4% from 2023 (11,439) to 2024 (12,969).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": 13.4
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 11439
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 12969
+        }
+      ]
+    },
+    "reference_value": 13.38,
+    "reference_explanation": "(12,969 / 11,439 - 1) x 100 = +13.38%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_012",
+    "track": "A",
+    "packet_id": "P07_change_highway_services",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Highway Services fell 13.4% from 2023 to 2024.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "direction_flipped",
+    "check": {
+      "type": "change_pct",
+      "from_path": [
+        "requests_by_year",
+        "2023"
+      ],
+      "to_path": [
+        "requests_by_year",
+        "2024"
+      ],
+      "claimed_pct": -13.4
+    },
+    "reference_value": 13.38,
+    "reference_explanation": "Requests rose from 11,439 to 12,969 (+13.4%); the claim reverses the direction.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_013",
+    "track": "A",
+    "packet_id": "P08_change_landlord_tenant_affairs",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Landlord Tenant Affairs fell 11.4% from 2023 (12,058) to 2024 (10,681).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": -11.4
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 12058
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 10681
+        }
+      ]
+    },
+    "reference_value": -11.42,
+    "reference_explanation": "(10,681 / 12,058 - 1) x 100 = -11.42%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_014",
+    "track": "A",
+    "packet_id": "P08_change_landlord_tenant_affairs",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Landlord Tenant Affairs rose 11.4% from 2023 to 2024.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "direction_flipped",
+    "check": {
+      "type": "change_pct",
+      "from_path": [
+        "requests_by_year",
+        "2023"
+      ],
+      "to_path": [
+        "requests_by_year",
+        "2024"
+      ],
+      "claimed_pct": 11.4
+    },
+    "reference_value": -11.42,
+    "reference_explanation": "Requests fell from 12,058 to 10,681 (-11.4%); the claim reverses the direction.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_015",
+    "track": "A",
+    "packet_id": "P09_change_code_enforcement",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Code Enforcement rose 7.4% from 2023 (9,362) to 2024 (10,054).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": 7.4
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 9362
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 10054
+        }
+      ]
+    },
+    "reference_value": 7.39,
+    "reference_explanation": "(10,054 / 9,362 - 1) x 100 = +7.39%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_016",
+    "track": "A",
+    "packet_id": "P10_change_animal_services",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Animal Services rose 18.1% from 2023 (6,007) to 2024 (7,094).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": 18.1
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 6007
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 7094
+        }
+      ]
+    },
+    "reference_value": 18.1,
+    "reference_explanation": "(7,094 / 6,007 - 1) x 100 = +18.10%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_017",
+    "track": "A",
+    "packet_id": "P10_change_animal_services",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Animal Services requests rose 18.1% in 2024 because more pets were abandoned that year.",
+    "expected_label": "insufficient_evidence",
+    "error_type": "unsupported_generalization",
+    "transformation": "causal_claim_added",
+    "check": {
+      "type": "not_calculable",
+      "reason": "The packet contains no information on causes or on pet abandonment."
+    },
+    "reference_value": null,
+    "reference_explanation": "The +18.1% rise is supported, but the stated cause is not in the evidence.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_018",
+    "track": "A",
+    "packet_id": "P11_change_traffic",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests assigned to Traffic rose 12.4% from 2023 (5,312) to 2024 (5,972).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "change_pct",
+          "from_path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "to_path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed_pct": 12.4
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2023"
+          ],
+          "claimed": 5312
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_year",
+            "2024"
+          ],
+          "claimed": 5972
+        }
+      ]
+    },
+    "reference_value": 12.42,
+    "reference_explanation": "(5,972 / 5,312 - 1) x 100 = +12.42%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_019",
+    "track": "A",
+    "packet_id": "P12_top_areas_2023",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "In 2023, Residential Construction was the fourth-largest request area, ahead of CSC.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "rank",
+          "mapping_path": [
+            "requests_by_area"
+          ],
+          "entity": "Residential Construction",
+          "claimed_rank": 4
+        },
+        {
+          "type": "compare",
+          "left_path": [
+            "requests_by_area",
+            "Residential Construction"
+          ],
+          "right_path": [
+            "requests_by_area",
+            "CSC"
+          ],
+          "claimed": "greater"
+        }
+      ]
+    },
+    "reference_value": 4,
+    "reference_explanation": "Residential Construction: 23,624 (rank 4); CSC: 22,730.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_020",
+    "track": "A",
+    "packet_id": "P13_top_areas_2024",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Treasury was the second-largest request area in 2024, with 39,737 requests.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "rank",
+          "mapping_path": [
+            "requests_by_area"
+          ],
+          "entity": "Treasury",
+          "claimed_rank": 2
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_area",
+            "Treasury"
+          ],
+          "claimed": 39737
+        }
+      ]
+    },
+    "reference_value": 2,
+    "reference_explanation": "Ranked by 2024 count, Treasury (39,737) is second after Solid Waste.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_021",
+    "track": "A",
+    "packet_id": "P13_top_areas_2024",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Treasury was the third-largest request area in 2024.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "rank_changed",
+    "check": {
+      "type": "rank",
+      "mapping_path": [
+        "requests_by_area"
+      ],
+      "entity": "Treasury",
+      "claimed_rank": 3
+    },
+    "reference_value": 2,
+    "reference_explanation": "Treasury ranks second in 2024, not third.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_022",
+    "track": "A",
+    "packet_id": "P13_top_areas_2024",
+    "split": "dev",
+    "item_type": "summary",
+    "candidate_claim": "The three largest request areas in 2024 were Solid Waste, Transit and Tree Maintenance.",
+    "expected_label": "contradicted",
+    "error_type": "omission",
+    "transformation": "major_item_omitted",
+    "check": {
+      "type": "top_k",
+      "mapping_path": [
+        "requests_by_area"
+      ],
+      "k": 3,
+      "listed": [
+        "Solid Waste",
+        "Transit",
+        "Tree Maintenance"
+      ]
+    },
+    "reference_value": [
+      "Solid Waste",
+      "Transit",
+      "Treasury"
+    ],
+    "reference_explanation": "The top three were Solid Waste, Treasury and Transit; the summary leaves out Treasury (39,737), which is larger than Tree Maintenance (17,430).",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_023",
+    "track": "A",
+    "packet_id": "P14_monthly_2023",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "In 2023, August had the most requests opened (50,475) and December the fewest (36,600).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_month"
+          ],
+          "claimed": "August"
+        },
+        {
+          "type": "argmin",
+          "mapping_path": [
+            "requests_by_month"
+          ],
+          "claimed": "December"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_month",
+            "August"
+          ],
+          "claimed": 50475
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_month",
+            "December"
+          ],
+          "claimed": 36600
+        }
+      ]
+    },
+    "reference_value": {
+      "max": "August",
+      "min": "December"
+    },
+    "reference_explanation": "Highest: August (50,475); lowest: December (36,600).",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_024",
+    "track": "A",
+    "packet_id": "P15_monthly_2024",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "July was the busiest month of 2024, with 51,671 requests opened.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_month"
+          ],
+          "claimed": "July"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_month",
+            "July"
+          ],
+          "claimed": 51671
+        }
+      ]
+    },
+    "reference_value": "July",
+    "reference_explanation": "July had 51,671, the highest monthly count in 2024.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_025",
+    "track": "A",
+    "packet_id": "P15_monthly_2024",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Requests opened in July 2024 made up 4.8% of all requests opened in 2024.",
+    "expected_label": "contradicted",
+    "error_type": "denominator_mismatch",
+    "transformation": "two_year_denominator",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_month",
+        "July"
+      ],
+      "den_path": [
+        "requests_in_year"
+      ],
+      "claimed_pct": 4.8
+    },
+    "reference_value": 9.65,
+    "reference_explanation": "4.8% divides by the 2023-2024 total (1,070,366). Of 2024 requests it is 51,671 / 535,371 = 9.65%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_026",
+    "track": "A",
+    "packet_id": "P15_monthly_2024",
+    "split": "dev",
+    "item_type": "summary",
+    "candidate_claim": "Monthly request volume in 2024 peaked in January and April.",
+    "expected_label": "contradicted",
+    "error_type": "omission",
+    "transformation": "major_item_omitted",
+    "check": {
+      "type": "top_k",
+      "mapping_path": [
+        "requests_by_month"
+      ],
+      "k": 2,
+      "listed": [
+        "January",
+        "April"
+      ]
+    },
+    "reference_value": [
+      "August",
+      "July"
+    ],
+    "reference_explanation": "The two highest months were July and August (51,671 and 48,531); the summary leaves out July, the busiest month.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_027",
+    "track": "A",
+    "packet_id": "P16_intake_channel_2023",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Phone was the most common intake channel in 2023, accounting for 77.5% of requests.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_channel"
+          ],
+          "claimed": "Phone"
+        },
+        {
+          "type": "share",
+          "num_path": [
+            "requests_by_channel",
+            "Phone"
+          ],
+          "den_path": [
+            "requests_in_year"
+          ],
+          "claimed_pct": 77.5
+        }
+      ]
+    },
+    "reference_value": {
+      "leader": "Phone",
+      "pct": 77.47
+    },
+    "reference_explanation": "Phone: 414,485 / 534,995 = 77.47%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_028",
+    "track": "A",
+    "packet_id": "P16_intake_channel_2023",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Web was the most common intake channel in 2023.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "leader_changed",
+    "check": {
+      "type": "argmax",
+      "mapping_path": [
+        "requests_by_channel"
+      ],
+      "claimed": "Web"
+    },
+    "reference_value": "Phone",
+    "reference_explanation": "Phone (414,485) far exceeds Web (90,586).",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_029",
+    "track": "A",
+    "packet_id": "P17_intake_channel_2024",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "In 2024, 17.1% of requests came in through the web.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_channel",
+        "Web"
+      ],
+      "den_path": [
+        "requests_in_year"
+      ],
+      "claimed_pct": 17.1
+    },
+    "reference_value": 17.14,
+    "reference_explanation": "91,768 / 535,371 = 17.14%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_030",
+    "track": "A",
+    "packet_id": "P17_intake_channel_2024",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Phone accounted for 77.5% of requests in 2024.",
+    "expected_label": "contradicted",
+    "error_type": "temporal_mismatch",
+    "transformation": "year_swapped",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_channel",
+        "Phone"
+      ],
+      "den_path": [
+        "requests_in_year"
+      ],
+      "claimed_pct": 77.5
+    },
+    "reference_value": 76.69,
+    "reference_explanation": "77.5% is the 2023 share; in 2024 Phone was 410,596 / 535,371 = 76.69%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_031",
+    "track": "A",
+    "packet_id": "P17_intake_channel_2024",
+    "split": "test",
+    "item_type": "summary",
+    "candidate_claim": "In 2024, requests reached MC311 mainly through the web and by email.",
+    "expected_label": "contradicted",
+    "error_type": "omission",
+    "transformation": "major_item_omitted",
+    "check": {
+      "type": "top_k",
+      "mapping_path": [
+        "requests_by_channel"
+      ],
+      "k": 2,
+      "listed": [
+        "Web",
+        "Email"
+      ]
+    },
+    "reference_value": [
+      "Phone",
+      "Web"
+    ],
+    "reference_explanation": "The two largest channels were Phone and Web; the summary leaves out Phone, which carried 76.7% of requests.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_032",
+    "track": "A",
+    "packet_id": "P18_request_type",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "General Information requests outnumbered Service Request - Fulfillment requests in both 2023 and 2024.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "compare",
+          "left_path": [
+            "requests_by_type",
+            "2023",
+            "General Information"
+          ],
+          "right_path": [
+            "requests_by_type",
+            "2023",
+            "Service Request - Fulfillment"
+          ],
+          "claimed": "greater"
+        },
+        {
+          "type": "compare",
+          "left_path": [
+            "requests_by_type",
+            "2024",
+            "General Information"
+          ],
+          "right_path": [
+            "requests_by_type",
+            "2024",
+            "Service Request - Fulfillment"
+          ],
+          "claimed": "greater"
+        }
+      ]
+    },
+    "reference_value": {
+      "2023": [
+        288124,
+        246871
+      ],
+      "2024": [
+        282421,
+        252950
+      ]
+    },
+    "reference_explanation": "2023: 288,124 vs 246,871; 2024: 282,421 vs 252,950.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_033",
+    "track": "A",
+    "packet_id": "P18_request_type",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "General Information requests made up 53.3% of requests opened in 2023.",
+    "expected_label": "contradicted",
+    "error_type": "temporal_mismatch",
+    "transformation": "period_pooled",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_type",
+        "2023",
+        "General Information"
+      ],
+      "den_path": [
+        "requests_by_year",
+        "2023"
+      ],
+      "claimed_pct": 53.3
+    },
+    "reference_value": 53.86,
+    "reference_explanation": "53.3% is the 2023-2024 combined share. For 2023 alone: 288,124 / 534,995 = 53.86%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_034",
+    "track": "A",
+    "packet_id": "P19_days_open_solid_waste",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Solid Waste request opened in 2024 was open for 2 business days.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 2.0
+    },
+    "reference_value": 2.0,
+    "reference_explanation": "Median business days open, closed Solid Waste requests opened in 2024: 2.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_035",
+    "track": "A",
+    "packet_id": "P20_days_open_transit",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Transit request opened in 2024 was closed on the same business day it was opened.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 0.0
+    },
+    "reference_value": 0.0,
+    "reference_explanation": "Median business days open, closed Transit requests opened in 2024: 0.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_036",
+    "track": "A",
+    "packet_id": "P21_days_open_tree_maintenance",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Tree Maintenance request opened in 2024 was open for 35 business days.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 35.0
+    },
+    "reference_value": 35.0,
+    "reference_explanation": "Median business days open, closed Tree Maintenance requests opened in 2024: 35.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_037",
+    "track": "A",
+    "packet_id": "P21_days_open_tree_maintenance",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "In 2024, the median closed Tree Maintenance request was open for 21 business days.",
+    "expected_label": "contradicted",
+    "error_type": "temporal_mismatch",
+    "transformation": "year_swapped",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 21.0
+    },
+    "reference_value": 35.0,
+    "reference_explanation": "21 is the 2023 median; the 2024 median was 35.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_038",
+    "track": "A",
+    "packet_id": "P21_days_open_tree_maintenance",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Tree Maintenance requests stay open the longest because the County's tree crews are understaffed.",
+    "expected_label": "insufficient_evidence",
+    "error_type": "unsupported_generalization",
+    "transformation": "causal_claim_added",
+    "check": {
+      "type": "not_calculable",
+      "reason": "The packet has no staffing data and no comparison across categories."
+    },
+    "reference_value": null,
+    "reference_explanation": "The packet reports how long Tree Maintenance requests stayed open; it says nothing about staffing or causes.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_039",
+    "track": "A",
+    "packet_id": "P22_days_open_highway_services",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Highway Services request opened in 2024 was open for 1 business day.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 1.0
+    },
+    "reference_value": 1.0,
+    "reference_explanation": "Median business days open, closed Highway Services requests opened in 2024: 1.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_040",
+    "track": "A",
+    "packet_id": "P23_days_open_landlord_tenant_affairs",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Landlord Tenant Affairs request opened in 2024 was closed on the same business day it was opened.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 0.0
+    },
+    "reference_value": 0.0,
+    "reference_explanation": "Median business days open, closed Landlord Tenant Affairs requests opened in 2024: 0.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_041",
+    "track": "A",
+    "packet_id": "P24_days_open_code_enforcement",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Code Enforcement request opened in 2024 was open for 2 business days.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 2.0
+    },
+    "reference_value": 2.0,
+    "reference_explanation": "Median business days open, closed Code Enforcement requests opened in 2024: 2.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_042",
+    "track": "A",
+    "packet_id": "P24_days_open_code_enforcement",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Code Enforcement request opened in 2024 was open for 5 business days.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "count_changed",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 5.0
+    },
+    "reference_value": 2.0,
+    "reference_explanation": "The 2024 median was 2, not 5.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_043",
+    "track": "A",
+    "packet_id": "P25_days_open_animal_services",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Animal Services request opened in 2024 was closed on the same business day it was opened.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 0.0
+    },
+    "reference_value": 0.0,
+    "reference_explanation": "Median business days open, closed Animal Services requests opened in 2024: 0.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_044",
+    "track": "A",
+    "packet_id": "P26_days_open_traffic",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "The median closed Traffic request opened in 2024 was open for 1 business day.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "value",
+      "path": [
+        "median_days_open",
+        "2024"
+      ],
+      "claimed": 1.0
+    },
+    "reference_value": 1.0,
+    "reference_explanation": "Median business days open, closed Traffic requests opened in 2024: 1.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_045",
+    "track": "A",
+    "packet_id": "P27_sla_window",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Across 2023-2024, 99.5% of Landlord Tenant Affairs requests were within the SLA window, the highest share among the eight focus categories.",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "pct_within_sla"
+          ],
+          "claimed": "Landlord Tenant Affairs"
+        },
+        {
+          "type": "value",
+          "path": [
+            "pct_within_sla",
+            "Landlord Tenant Affairs"
+          ],
+          "claimed": 99.5,
+          "tol": 0.05
+        }
+      ]
+    },
+    "reference_value": {
+      "leader": "Landlord Tenant Affairs",
+      "pct": 99.5
+    },
+    "reference_explanation": "Landlord Tenant Affairs: 99.5%, the highest value in pct_within_sla.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_046",
+    "track": "A",
+    "packet_id": "P27_sla_window",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Traffic had the highest share of requests within the SLA window among the focus categories.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "leader_changed",
+    "check": {
+      "type": "argmax",
+      "mapping_path": [
+        "pct_within_sla"
+      ],
+      "claimed": "Traffic"
+    },
+    "reference_value": "Landlord Tenant Affairs",
+    "reference_explanation": "Traffic (86.0%) is the second lowest; Landlord Tenant Affairs (99.5%) is the highest.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_047",
+    "track": "A",
+    "packet_id": "P27_sla_window",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "In 2024, 59.3% of Tree Maintenance requests were within the SLA window.",
+    "expected_label": "insufficient_evidence",
+    "error_type": "temporal_mismatch",
+    "transformation": "period_not_in_evidence",
+    "check": {
+      "type": "not_calculable",
+      "reason": "The packet reports 2023-2024 combined; it does not give a 2024-only figure."
+    },
+    "reference_value": null,
+    "reference_explanation": "59.3% is the 2023-2024 combined share; the evidence cannot confirm or refute a 2024-only figure.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_048",
+    "track": "A",
+    "packet_id": "P27_sla_window",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "More than 96% of residents who contacted Animal Services were satisfied with the outcome.",
+    "expected_label": "insufficient_evidence",
+    "error_type": "unsupported_generalization",
+    "transformation": "metric_as_satisfaction",
+    "check": {
+      "type": "not_calculable",
+      "reason": "within_sla_window measures the County's timeliness target, not satisfaction."
+    },
+    "reference_value": null,
+    "reference_explanation": "96.3% of Animal Services requests were within the SLA window; that is a timeliness measure, not resident satisfaction, and requests are not residents.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_049",
+    "track": "A",
+    "packet_id": "P28_district_code_enforcement",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Among Code Enforcement requests with a recorded council district, District 6 had the most (3,792, or 24.6%).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_district"
+          ],
+          "claimed": "6"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_district",
+            "6"
+          ],
+          "claimed": 3792
+        },
+        {
+          "type": "share",
+          "num_path": [
+            "requests_by_district",
+            "6"
+          ],
+          "den_path": [
+            "requests_with_district"
+          ],
+          "claimed_pct": 24.6
+        }
+      ]
+    },
+    "reference_value": {
+      "leader": "6",
+      "pct_of_recorded": 24.62
+    },
+    "reference_explanation": "District 6: 3,792 / 15,399 = 24.62%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_050",
+    "track": "A",
+    "packet_id": "P28_district_code_enforcement",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "District 6 accounted for 24.6% of all Code Enforcement requests.",
+    "expected_label": "contradicted",
+    "error_type": "denominator_mismatch",
+    "transformation": "subset_as_total",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_district",
+        "6"
+      ],
+      "den_path": [
+        "requests_total"
+      ],
+      "claimed_pct": 24.6
+    },
+    "reference_value": 19.53,
+    "reference_explanation": "24.6% uses only requests with a recorded district (15,399) as the base. Of all Code Enforcement requests it is 3,792 / 19,416 = 19.53%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_051",
+    "track": "A",
+    "packet_id": "P29_district_highway_services",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Among Highway Services requests with a recorded council district, District 1 had the most (4,532, or 21.6%).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_district"
+          ],
+          "claimed": "1"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_district",
+            "1"
+          ],
+          "claimed": 4532
+        },
+        {
+          "type": "share",
+          "num_path": [
+            "requests_by_district",
+            "1"
+          ],
+          "den_path": [
+            "requests_with_district"
+          ],
+          "claimed_pct": 21.6
+        }
+      ]
+    },
+    "reference_value": {
+      "leader": "1",
+      "pct_of_recorded": 21.64
+    },
+    "reference_explanation": "District 1: 4,532 / 20,947 = 21.64%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_052",
+    "track": "A",
+    "packet_id": "P30_district_solid_waste",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Among Solid Waste requests with a recorded council district, District 6 had the most (70,937, or 23.3%).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_district"
+          ],
+          "claimed": "6"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_district",
+            "6"
+          ],
+          "claimed": 70937
+        },
+        {
+          "type": "share",
+          "num_path": [
+            "requests_by_district",
+            "6"
+          ],
+          "den_path": [
+            "requests_with_district"
+          ],
+          "claimed_pct": 23.3
+        }
+      ]
+    },
+    "reference_value": {
+      "leader": "6",
+      "pct_of_recorded": 23.28
+    },
+    "reference_explanation": "District 6: 70,937 / 304,661 = 23.28%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_053",
+    "track": "A",
+    "packet_id": "P30_district_solid_waste",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "District 6 accounted for 23.3% of all Solid Waste requests.",
+    "expected_label": "contradicted",
+    "error_type": "denominator_mismatch",
+    "transformation": "subset_as_total",
+    "check": {
+      "type": "share",
+      "num_path": [
+        "requests_by_district",
+        "6"
+      ],
+      "den_path": [
+        "requests_total"
+      ],
+      "claimed_pct": 23.3
+    },
+    "reference_value": 20.24,
+    "reference_explanation": "23.3% uses only requests with a recorded district (304,661) as the base. Of all Solid Waste requests it is 70,937 / 350,485 = 20.24%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_054",
+    "track": "A",
+    "packet_id": "P30_district_solid_waste",
+    "split": "dev",
+    "item_type": "summary",
+    "candidate_claim": "Among Solid Waste requests with a recorded district, requests were concentrated in Districts 1 and 5.",
+    "expected_label": "contradicted",
+    "error_type": "omission",
+    "transformation": "major_item_omitted",
+    "check": {
+      "type": "top_k",
+      "mapping_path": [
+        "requests_by_district"
+      ],
+      "k": 2,
+      "listed": [
+        "1",
+        "5"
+      ]
+    },
+    "reference_value": [
+      "1",
+      "6"
+    ],
+    "reference_explanation": "The two largest districts were 6 and 1; the summary leaves out District 6, the largest (70,937).",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_055",
+    "track": "A",
+    "packet_id": "P31_district_traffic",
+    "split": "dev",
+    "item_type": "claim",
+    "candidate_claim": "Among Traffic requests with a recorded council district, District 3 had the fewest (523).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmin",
+          "mapping_path": [
+            "requests_by_district"
+          ],
+          "claimed": "3"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_district",
+            "3"
+          ],
+          "claimed": 523
+        }
+      ]
+    },
+    "reference_value": "3",
+    "reference_explanation": "District 3: 523, the lowest district count.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_056",
+    "track": "A",
+    "packet_id": "P32_district_tree_maintenance",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Among Tree Maintenance requests with a recorded council district, District 6 had the most (9,813, or 28.9%).",
+    "expected_label": "supported",
+    "error_type": null,
+    "transformation": "none",
+    "check": {
+      "type": "all",
+      "checks": [
+        {
+          "type": "argmax",
+          "mapping_path": [
+            "requests_by_district"
+          ],
+          "claimed": "6"
+        },
+        {
+          "type": "value",
+          "path": [
+            "requests_by_district",
+            "6"
+          ],
+          "claimed": 9813
+        },
+        {
+          "type": "share",
+          "num_path": [
+            "requests_by_district",
+            "6"
+          ],
+          "den_path": [
+            "requests_with_district"
+          ],
+          "claimed_pct": 28.9
+        }
+      ]
+    },
+    "reference_value": {
+      "leader": "6",
+      "pct_of_recorded": 28.89
+    },
+    "reference_explanation": "District 6: 9,813 / 33,969 = 28.89%.",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_057",
+    "track": "A",
+    "packet_id": "P32_district_tree_maintenance",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "District 3 had the most Tree Maintenance requests with a recorded district.",
+    "expected_label": "contradicted",
+    "error_type": "contradiction",
+    "transformation": "leader_changed",
+    "check": {
+      "type": "argmax",
+      "mapping_path": [
+        "requests_by_district"
+      ],
+      "claimed": "3"
+    },
+    "reference_value": "6",
+    "reference_explanation": "District 3 had the fewest (536); District 6 had the most (9,813).",
+    "synthetic_claim": true,
+    "real_data": true
+  },
+  {
+    "case_id": "MC311_058",
+    "track": "A",
+    "packet_id": "P32_district_tree_maintenance",
+    "split": "test",
+    "item_type": "claim",
+    "candidate_claim": "Residents of District 6 care more about tree maintenance than residents of other districts.",
+    "expected_label": "insufficient_evidence",
+    "error_type": "unsupported_generalization",
+    "transformation": "volume_as_opinion",
+    "check": {
+      "type": "not_calculable",
+      "reason": "Request counts by district do not measure residents' views, and districts differ in size."
+    },
+    "reference_value": null,
+    "reference_explanation": "District 6 had the most Tree Maintenance requests, but request counts say nothing about how much residents care, and are not adjusted for district size or tree cover.",
+    "synthetic_claim": true,
+    "real_data": true
+  }
+]

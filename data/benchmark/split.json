@@ -1,0 +1,42 @@
+{
+  "base_seed": 20261216,
+  "seed_used": 20261219,
+  "seeds_tried": 4,
+  "rule": "stratified by packet family, 40% of packets per family (min 1) to test, singleton families in dev; first seed from base_seed whose split puts every label and error type in both dev and test; fixed before any prompt refinement or model output",
+  "test_packets": [
+    "P03_category_groups_2024",
+    "P04_change_solid_waste",
+    "P05_change_transit",
+    "P07_change_highway_services",
+    "P12_top_areas_2023",
+    "P14_monthly_2023",
+    "P17_intake_channel_2024",
+    "P19_days_open_solid_waste",
+    "P23_days_open_landlord_tenant_affairs",
+    "P25_days_open_animal_services",
+    "P28_district_code_enforcement",
+    "P32_district_tree_maintenance"
+  ],
+  "dev_packets": [
+    "P01_totals_by_year",
+    "P02_category_groups_2023",
+    "P06_change_tree_maintenance",
+    "P08_change_landlord_tenant_affairs",
+    "P09_change_code_enforcement",
+    "P10_change_animal_services",
+    "P11_change_traffic",
+    "P13_top_areas_2024",
+    "P15_monthly_2024",
+    "P16_intake_channel_2023",
+    "P18_request_type",
+    "P20_days_open_transit",
+    "P21_days_open_tree_maintenance",
+    "P22_days_open_highway_services",
+    "P24_days_open_code_enforcement",
+    "P26_days_open_traffic",
+    "P27_sla_window",
+    "P29_district_highway_services",
+    "P30_district_solid_waste",
+    "P31_district_traffic"
+  ]
+}

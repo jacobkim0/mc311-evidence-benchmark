@@ -1,0 +1,12 @@
+category_group,n,pct_with_district,district_claims_ok
+All other services,373698,21.4,False
+Solid Waste,350485,86.9,True
+Referral / routing / general,152352,7.4,False
+Transit,54223,2.0,False
+Tree Maintenance,35653,95.3,True
+Highway Services,24408,85.8,True
+Landlord Tenant Affairs,22739,53.7,False
+Code Enforcement,19416,79.3,True
+Animal Services,13101,60.1,False
+Missing sr_area,13007,3.5,False
+Traffic,11284,79.7,True

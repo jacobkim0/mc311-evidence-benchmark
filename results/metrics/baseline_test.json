@@ -1,0 +1,147 @@
+{
+  "name": "baseline_test",
+  "split": "test",
+  "predictions_file": "results/baseline/predictions.jsonl",
+  "n_items": 21,
+  "n_packets": 12,
+  "accuracy": 0.857,
+  "accuracy_wilson_95": [
+    0.654,
+    0.95
+  ],
+  "macro_f1": 0.883,
+  "macro_f1_bootstrap_95": [
+    0.694,
+    1.0
+  ],
+  "per_class": {
+    "supported": {
+      "precision": 0.846,
+      "recall": 0.917,
+      "f1": 0.88,
+      "support": 12
+    },
+    "contradicted": {
+      "precision": 0.833,
+      "recall": 0.714,
+      "f1": 0.769,
+      "support": 7
+    },
+    "insufficient_evidence": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    }
+  },
+  "confusion_matrix": {
+    "supported": {
+      "supported": 11,
+      "contradicted": 1,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "contradicted": {
+      "supported": 2,
+      "contradicted": 5,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "insufficient_evidence": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 2,
+      "invalid_output": 0
+    }
+  },
+  "invalid_outputs": 0,
+  "false_accusations": {
+    "count": 1,
+    "of_supported": 12,
+    "rate": 0.083
+  },
+  "missed_errors": {
+    "count": 2,
+    "of_flawed": 9,
+    "rate": 0.222
+  },
+  "by_error_type": {
+    "none (supported)": {
+      "n": 12,
+      "correct": 11,
+      "rate": 0.917,
+      "wilson_95": [
+        0.646,
+        0.985
+      ]
+    },
+    "denominator_mismatch": {
+      "n": 2,
+      "correct": 1,
+      "rate": 0.5,
+      "wilson_95": [
+        0.095,
+        0.905
+      ]
+    },
+    "temporal_mismatch": {
+      "n": 2,
+      "correct": 1,
+      "rate": 0.5,
+      "wilson_95": [
+        0.095,
+        0.905
+      ]
+    },
+    "unsupported_generalization": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "contradiction": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "omission": {
+      "n": 1,
+      "correct": 1,
+      "rate": 1.0,
+      "wilson_95": [
+        0.207,
+        1
+      ]
+    }
+  },
+  "misses": [
+    {
+      "case_id": "MC311_007",
+      "error_type": "temporal_mismatch",
+      "gold": "contradicted",
+      "predicted": "supported",
+      "claim": "Solid Waste received 174,622 requests in 2024."
+    },
+    {
+      "case_id": "MC311_023",
+      "error_type": null,
+      "gold": "supported",
+      "predicted": "contradicted",
+      "claim": "In 2023, August had the most requests opened (50,475) and December the fewest (36,600)."
+    },
+    {
+      "case_id": "MC311_050",
+      "error_type": "denominator_mismatch",
+      "gold": "contradicted",
+      "predicted": "supported",
+      "claim": "District 6 accounted for 24.6% of all Code Enforcement requests."
+    }
+  ]
+}

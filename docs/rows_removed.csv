@@ -1,0 +1,6 @@
+rule,rows_removed,rows_remaining
+duplicate sr_num,0,1070366
+created missing,0,1070366
+created outside 2023-2024,0,1070366
+closed before created,0,1070366
+TOTAL,0,1070366

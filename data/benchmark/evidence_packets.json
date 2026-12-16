@@ -1,0 +1,1552 @@
+[
+  {
+    "packet_id": "P01_totals_by_year",
+    "family": "totals",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year of the opened date.",
+    "evidence": {
+      "unit": "service requests",
+      "requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      },
+      "requests_2023_2024": 1070366
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_totals_by_year.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P02_category_groups_2023",
+    "family": "category_groups",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2023, grouped into 8 focus categories, a referral/routing/general group, requests with missing sr_area, and all other services.",
+    "aggregation": "Count of requests by category_group (derived from sr_area in 01_acquire_clean.ipynb).",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2023,
+      "requests_in_year": 534995,
+      "requests_by_group": {
+        "All other services": 187866,
+        "Solid Waste": 174622,
+        "Referral / routing / general": 76251,
+        "Transit": 27707,
+        "Tree Maintenance": 18223,
+        "Highway Services": 11439,
+        "Landlord Tenant Affairs": 12058,
+        "Code Enforcement": 9362,
+        "Animal Services": 6007,
+        "Missing sr_area": 6148,
+        "Traffic": 5312
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "'All other services' and 'Referral / routing / general' are residual groupings, not single service areas."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P03_category_groups_2024",
+    "family": "category_groups",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2024, grouped into 8 focus categories, a referral/routing/general group, requests with missing sr_area, and all other services.",
+    "aggregation": "Count of requests by category_group (derived from sr_area in 01_acquire_clean.ipynb).",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2024,
+      "requests_in_year": 535371,
+      "requests_by_group": {
+        "All other services": 185832,
+        "Solid Waste": 175863,
+        "Referral / routing / general": 76101,
+        "Transit": 26516,
+        "Tree Maintenance": 17430,
+        "Highway Services": 12969,
+        "Landlord Tenant Affairs": 10681,
+        "Code Enforcement": 10054,
+        "Animal Services": 7094,
+        "Missing sr_area": 6859,
+        "Traffic": 5972
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "'All other services' and 'Referral / routing / general' are residual groupings, not single service areas."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P04_change_solid_waste",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Solid Waste (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Solid Waste",
+      "requests_by_year": {
+        "2023": 174622,
+        "2024": 175863
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P05_change_transit",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Transit (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Transit",
+      "requests_by_year": {
+        "2023": 27707,
+        "2024": 26516
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P06_change_tree_maintenance",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Tree Maintenance (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Tree Maintenance",
+      "requests_by_year": {
+        "2023": 18223,
+        "2024": 17430
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P07_change_highway_services",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Highway Services (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Highway Services",
+      "requests_by_year": {
+        "2023": 11439,
+        "2024": 12969
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P08_change_landlord_tenant_affairs",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Landlord Tenant Affairs (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Landlord Tenant Affairs",
+      "requests_by_year": {
+        "2023": 12058,
+        "2024": 10681
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P09_change_code_enforcement",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Code Enforcement (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Code Enforcement",
+      "requests_by_year": {
+        "2023": 9362,
+        "2024": 10054
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P10_change_animal_services",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Animal Services (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Animal Services",
+      "requests_by_year": {
+        "2023": 6007,
+        "2024": 7094
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P11_change_traffic",
+    "family": "category_change",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Traffic (sr_area), opened in 2023 and in 2024.",
+    "aggregation": "Count of requests by calendar year; all-request totals given as denominators.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Traffic",
+      "requests_by_year": {
+        "2023": 5312,
+        "2024": 5972
+      },
+      "all_requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_category_groups.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P12_top_areas_2023",
+    "family": "top_areas",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests opened in 2023, by sr_area; the 15 largest areas (complete ranks 1-15).",
+    "aggregation": "Count of requests by sr_area; areas ranked by 2023 count. Only the top 15 are listed; every area not listed is smaller than all listed areas.",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2023,
+      "requests_in_year": 534995,
+      "areas_listed": 15,
+      "requests_by_area": {
+        "Solid Waste": 174622,
+        "Treasury": 37606,
+        "Transit": 27707,
+        "CSC": 22730,
+        "Residential Construction": 23624,
+        "Children Youth and Families": 21950,
+        "State of Maryland": 19860,
+        "Tree Maintenance": 18223,
+        "Licensing and Registration": 12817,
+        "Highway Services": 11439,
+        "SEPH": 10994,
+        "Landlord Tenant Affairs": 12058,
+        "Commercial Construction": 11155,
+        "Code Enforcement": 9362,
+        "Public Health": 9729
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Requests with missing sr_area are not ranked."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_top15_sr_area.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P13_top_areas_2024",
+    "family": "top_areas",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests opened in 2024, by sr_area; the 14 largest areas (complete ranks 1-14).",
+    "aggregation": "Count of requests by sr_area; areas ranked by 2024 count. Only the top 14 are listed; every area not listed is smaller than all listed areas.",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2024,
+      "requests_in_year": 535371,
+      "areas_listed": 14,
+      "requests_by_area": {
+        "Solid Waste": 175863,
+        "Treasury": 39737,
+        "Transit": 26516,
+        "CSC": 21577,
+        "Residential Construction": 20419,
+        "Children Youth and Families": 21028,
+        "State of Maryland": 19051,
+        "Tree Maintenance": 17430,
+        "Licensing and Registration": 13000,
+        "Highway Services": 12969,
+        "SEPH": 11883,
+        "Landlord Tenant Affairs": 10681,
+        "Commercial Construction": 10468,
+        "Code Enforcement": 10054
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Requests with missing sr_area are not ranked."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_top15_sr_area.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P14_monthly_2023",
+    "family": "monthly",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2023, by month opened.",
+    "aggregation": "Count of requests by calendar month of the opened date.",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2023,
+      "requests_in_year": 534995,
+      "requests_by_month": {
+        "January": 43680,
+        "February": 38696,
+        "March": 44634,
+        "April": 45004,
+        "May": 47929,
+        "June": 48725,
+        "July": 47379,
+        "August": 50475,
+        "September": 45771,
+        "October": 44109,
+        "November": 41993,
+        "December": 36600
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_monthly_volume.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P15_monthly_2024",
+    "family": "monthly",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2024, by month opened.",
+    "aggregation": "Count of requests by calendar month of the opened date.",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2024,
+      "requests_in_year": 535371,
+      "requests_by_month": {
+        "January": 47756,
+        "February": 39396,
+        "March": 41303,
+        "April": 47243,
+        "May": 45622,
+        "June": 44687,
+        "July": 51671,
+        "August": 48531,
+        "September": 44250,
+        "October": 46305,
+        "November": 40011,
+        "December": 38596
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_monthly_volume.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P16_intake_channel_2023",
+    "family": "intake_channel",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2023, by intake channel (sr_subtype_cd).",
+    "aggregation": "Count of requests by intake channel.",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2023,
+      "requests_in_year": 534995,
+      "requests_by_channel": {
+        "Phone": 414485,
+        "Web": 90586,
+        "Internal": 20354,
+        "ABS Inbound": 4977,
+        "Email": 2905,
+        "Walk In": 1494,
+        "Twitter": 108,
+        "ABS Outbound": 83,
+        "Map App": 1,
+        "Missing": 2
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "Channel labels are as recorded by MC311; 'Internal' and 'ABS' channels are County-side intake."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_intake_channel.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P17_intake_channel_2024",
+    "family": "intake_channel",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2024, by intake channel (sr_subtype_cd).",
+    "aggregation": "Count of requests by intake channel.",
+    "evidence": {
+      "unit": "service requests",
+      "year": 2024,
+      "requests_in_year": 535371,
+      "requests_by_channel": {
+        "Phone": 410596,
+        "Web": 91768,
+        "Internal": 22900,
+        "ABS Inbound": 4785,
+        "Email": 3722,
+        "Walk In": 1490,
+        "Twitter": 51,
+        "ABS Outbound": 32,
+        "Map App": 23,
+        "CCL": 2,
+        "Missing": 2
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "Channel labels are as recorded by MC311; 'Internal' and 'ABS' channels are County-side intake."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_intake_channel.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P18_request_type",
+    "family": "request_type",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "All MC311 service requests opened in 2023 and in 2024, by request type (sr_type).",
+    "aggregation": "Count of requests by sr_type and calendar year.",
+    "evidence": {
+      "unit": "service requests",
+      "requests_by_type": {
+        "2023": {
+          "General Information": 288124,
+          "Service Request - Fulfillment": 246871
+        },
+        "2024": {
+          "General Information": 282421,
+          "Service Request - Fulfillment": 252950
+        }
+      },
+      "requests_by_year": {
+        "2023": 534995,
+        "2024": 535371
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "'General Information' requests answer a question; 'Service Request - Fulfillment' requests need County action."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_request_type.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P19_days_open_solid_waste",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Solid Waste, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Solid Waste",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 2.0,
+        "2024": 2.0
+      },
+      "p90_days_open": {
+        "2023": 7.0,
+        "2024": 7.0
+      },
+      "closed_requests": {
+        "2023": 174622,
+        "2024": 175863
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P20_days_open_transit",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Transit, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Transit",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 0.0,
+        "2024": 0.0
+      },
+      "p90_days_open": {
+        "2023": 1.0,
+        "2024": 2.0
+      },
+      "closed_requests": {
+        "2023": 27707,
+        "2024": 26516
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P21_days_open_tree_maintenance",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Tree Maintenance, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Tree Maintenance",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 21.0,
+        "2024": 35.0
+      },
+      "p90_days_open": {
+        "2023": 370.0,
+        "2024": 386.0
+      },
+      "closed_requests": {
+        "2023": 16165,
+        "2024": 15689
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P22_days_open_highway_services",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Highway Services, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Highway Services",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 1.0,
+        "2024": 1.0
+      },
+      "p90_days_open": {
+        "2023": 6.0,
+        "2024": 8.0
+      },
+      "closed_requests": {
+        "2023": 11437,
+        "2024": 12941
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P23_days_open_landlord_tenant_affairs",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Landlord Tenant Affairs, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Landlord Tenant Affairs",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 0.0,
+        "2024": 0.0
+      },
+      "p90_days_open": {
+        "2023": 1.0,
+        "2024": 0.0
+      },
+      "closed_requests": {
+        "2023": 12058,
+        "2024": 10681
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P24_days_open_code_enforcement",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Code Enforcement, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Code Enforcement",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 3.0,
+        "2024": 2.0
+      },
+      "p90_days_open": {
+        "2023": 64.0,
+        "2024": 46.0
+      },
+      "closed_requests": {
+        "2023": 9362,
+        "2024": 10054
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P25_days_open_animal_services",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Animal Services, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Animal Services",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 0.0,
+        "2024": 0.0
+      },
+      "p90_days_open": {
+        "2023": 1.0,
+        "2024": 1.0
+      },
+      "closed_requests": {
+        "2023": 6007,
+        "2024": 7094
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P26_days_open_traffic",
+    "family": "days_open",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "CLOSED MC311 service requests assigned to Traffic, opened in 2023 and in 2024.",
+    "aggregation": "Median and 90th percentile of number_of_days_open, by year opened; closed requests only.",
+    "evidence": {
+      "unit": "county business days",
+      "category": "Traffic",
+      "population": "closed requests only",
+      "median_days_open": {
+        "2023": 1.0,
+        "2024": 1.0
+      },
+      "p90_days_open": {
+        "2023": 32.0,
+        "2024": 40.0
+      },
+      "closed_requests": {
+        "2023": 5312,
+        "2024": 5960
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Business days exclude weekends, County holidays and closure days (e.g., snow days).",
+      "Days open measures time until the County marked the request closed, not whether the issue was resolved to the resident's satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_days_open_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P27_sla_window",
+    "family": "sla",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests in the 8 focus categories, opened 2023-2024 (both years combined).",
+    "aggregation": "Percentage of requests in each category by within_sla_window value (Yes / No).",
+    "evidence": {
+      "unit": "percent of the category's requests",
+      "period": "2023-2024 combined (not split by year)",
+      "pct_within_sla": {
+        "Solid Waste": 98.4,
+        "Transit": 97.8,
+        "Tree Maintenance": 59.3,
+        "Highway Services": 90.3,
+        "Landlord Tenant Affairs": 99.5,
+        "Code Enforcement": 90.6,
+        "Animal Services": 96.3,
+        "Traffic": 86.0
+      },
+      "pct_outside_sla": {
+        "Solid Waste": 1.6,
+        "Transit": 2.2,
+        "Tree Maintenance": 40.7,
+        "Highway Services": 9.7,
+        "Landlord Tenant Affairs": 0.5,
+        "Code Enforcement": 9.4,
+        "Animal Services": 3.7,
+        "Traffic": 14.0
+      },
+      "requests_2023_2024": {
+        "Solid Waste": 350485,
+        "Transit": 54223,
+        "Tree Maintenance": 35653,
+        "Highway Services": 24408,
+        "Landlord Tenant Affairs": 22739,
+        "Code Enforcement": 19416,
+        "Animal Services": 13101,
+        "Traffic": 11284
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "within_sla_window records whether the County met its own service-level target, as measured by CountyStat; it is not a measure of resident satisfaction."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_sla_by_category.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P28_district_code_enforcement",
+    "family": "district",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Code Enforcement, opened 2023-2024 (both years combined).",
+    "aggregation": "Count of requests by Montgomery County Council district, for requests with a recorded district.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Code Enforcement",
+      "period": "2023-2024 combined (not split by year)",
+      "requests_total": 19416,
+      "requests_with_district": 15399,
+      "district_coverage_pct": 79.3,
+      "requests_by_district": {
+        "1": 1651,
+        "2": 1824,
+        "3": 448,
+        "4": 2758,
+        "5": 2980,
+        "6": 3792,
+        "7": 1946
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Council district is recorded only where a location exists; 20.7% of Code Enforcement requests have no district and are excluded from the district counts.",
+      "District counts reflect where requests were reported, not district population or residents' views."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_district_counts.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P29_district_highway_services",
+    "family": "district",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Highway Services, opened 2023-2024 (both years combined).",
+    "aggregation": "Count of requests by Montgomery County Council district, for requests with a recorded district.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Highway Services",
+      "period": "2023-2024 combined (not split by year)",
+      "requests_total": 24408,
+      "requests_with_district": 20947,
+      "district_coverage_pct": 85.8,
+      "requests_by_district": {
+        "1": 4532,
+        "2": 2577,
+        "3": 630,
+        "4": 2882,
+        "5": 2813,
+        "6": 4289,
+        "7": 3224
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Council district is recorded only where a location exists; 14.2% of Highway Services requests have no district and are excluded from the district counts.",
+      "District counts reflect where requests were reported, not district population or residents' views."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_district_counts.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P30_district_solid_waste",
+    "family": "district",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Solid Waste, opened 2023-2024 (both years combined).",
+    "aggregation": "Count of requests by Montgomery County Council district, for requests with a recorded district.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Solid Waste",
+      "period": "2023-2024 combined (not split by year)",
+      "requests_total": 350485,
+      "requests_with_district": 304661,
+      "district_coverage_pct": 86.9,
+      "requests_by_district": {
+        "1": 62188,
+        "2": 29428,
+        "3": 3082,
+        "4": 45383,
+        "5": 58590,
+        "6": 70937,
+        "7": 35053
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Council district is recorded only where a location exists; 13.1% of Solid Waste requests have no district and are excluded from the district counts.",
+      "District counts reflect where requests were reported, not district population or residents' views."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_district_counts.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P31_district_traffic",
+    "family": "district",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Traffic, opened 2023-2024 (both years combined).",
+    "aggregation": "Count of requests by Montgomery County Council district, for requests with a recorded district.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Traffic",
+      "period": "2023-2024 combined (not split by year)",
+      "requests_total": 11284,
+      "requests_with_district": 8996,
+      "district_coverage_pct": 79.7,
+      "requests_by_district": {
+        "1": 1862,
+        "2": 1338,
+        "3": 523,
+        "4": 1459,
+        "5": 1052,
+        "6": 1365,
+        "7": 1397
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Council district is recorded only where a location exists; 20.3% of Traffic requests have no district and are excluded from the district counts.",
+      "District counts reflect where requests were reported, not district population or residents' views."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_district_counts.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  },
+  {
+    "packet_id": "P32_district_tree_maintenance",
+    "family": "district",
+    "source": {
+      "dataset_id": "xtyh-brr2",
+      "jurisdiction": "Montgomery County, MD",
+      "extracted_on": "2026-11-15",
+      "snapshot_sha256": "cff04c83444361efb36d22abdcec02caac7f68d589ca8bf19a9fab0f656d13f3",
+      "period": "requests opened 2023-01-01 to 2024-12-31",
+      "filters": {
+        "created_from": "2023-01-01T00:00:00",
+        "created_before": "2025-01-01T00:00:00"
+      }
+    },
+    "population": "MC311 service requests assigned to Tree Maintenance, opened 2023-2024 (both years combined).",
+    "aggregation": "Count of requests by Montgomery County Council district, for requests with a recorded district.",
+    "evidence": {
+      "unit": "service requests",
+      "category": "Tree Maintenance",
+      "period": "2023-2024 combined (not split by year)",
+      "requests_total": 35653,
+      "requests_with_district": 33969,
+      "district_coverage_pct": 95.3,
+      "requests_by_district": {
+        "1": 7526,
+        "2": 3868,
+        "3": 536,
+        "4": 4849,
+        "5": 3363,
+        "6": 9813,
+        "7": 4014
+      }
+    },
+    "caveats": [
+      "Counts are MC311 service requests, not unique residents; one person can file many requests.",
+      "Request volume reflects reporting and routing, not residents' opinions or community priorities.",
+      "sr_area is the County department area ASSIGNED TO RESOLVE the request, not the resident's own description of the issue.",
+      "Council district is recorded only where a location exists; 4.7% of Tree Maintenance requests have no district and are excluded from the district counts.",
+      "District counts reflect where requests were reported, not district population or residents' views."
+    ],
+    "provenance": {
+      "table": "results/tables/explore_district_counts.csv",
+      "built_by": "src/aggregate.py",
+      "upstream": [
+        "src/extract.py",
+        "notebooks/01_acquire_clean.ipynb",
+        "notebooks/02_explore.ipynb"
+      ]
+    }
+  }
+]

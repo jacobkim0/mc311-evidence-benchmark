@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc311-evidence-benchmark/schema.json",
+  "title": "MC311 Evidence-Grounded Benchmark",
+  "$defs": {
+    "path": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "check": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["value", "share", "change_pct", "rank", "compare", "argmax", "argmin", "top_k", "all", "not_calculable"]},
+        "path": {"$ref": "#/$defs/path"},
+        "num_path": {"$ref": "#/$defs/path"},
+        "den_path": {"$ref": "#/$defs/path"},
+        "from_path": {"$ref": "#/$defs/path"},
+        "to_path": {"$ref": "#/$defs/path"},
+        "left_path": {"$ref": "#/$defs/path"},
+        "right_path": {"$ref": "#/$defs/path"},
+        "mapping_path": {"$ref": "#/$defs/path"},
+        "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}, "minItems": 1},
+        "reason": {"type": "string", "minLength": 10}
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packet_id", "family", "source", "population", "aggregation", "evidence", "caveats", "provenance"],
+      "properties": {
+        "packet_id": {"type": "string", "pattern": "^P[0-9]{2}_[a-z0-9_]+$"},
+        "family": {"enum": ["totals", "category_groups", "category_change", "top_areas", "monthly", "intake_channel",
+                            "request_type", "days_open", "sla", "district"]},
+        "source": {
+          "type": "object",
+          "required": ["dataset_id", "jurisdiction", "extracted_on", "period", "filters"],
+          "properties": {
+            "dataset_id": {"const": "xtyh-brr2"},
+            "jurisdiction": {"type": "string"},
+            "extracted_on": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "snapshot_sha256": {"type": ["string", "null"]},
+            "period": {"type": "string"},
+            "filters": {"type": "object"}
+          }
+        },
+        "population": {"type": "string", "minLength": 20},
+        "aggregation": {"type": "string", "minLength": 20},
+        "evidence": {"type": "object", "required": ["unit"], "properties": {"unit": {"type": "string"}}},
+        "caveats": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+        "provenance": {
+          "type": "object",
+          "required": ["table", "built_by", "upstream"],
+          "properties": {"table": {"type": "string", "pattern": "^results/tables/.+\\.csv$"}}
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "track", "packet_id", "split", "item_type", "candidate_claim", "expected_label", "error_type",
+                   "transformation", "check", "reference_value", "reference_explanation", "synthetic_claim", "real_data"],
+      "properties": {
+        "case_id": {"type": "string", "pattern": "^MC311_[0-9]{3}$"},
+        "track": {"const": "A"},
+        "packet_id": {"type": "string"},
+        "split": {"enum": ["dev", "test"]},
+        "item_type": {"enum": ["claim", "summary"]},
+        "candidate_claim": {"type": "string", "minLength": 15},
+        "expected_label": {"enum": ["supported", "contradicted", "insufficient_evidence"]},
+        "error_type": {"enum": [null, "contradiction", "temporal_mismatch", "denominator_mismatch", "unsupported_generalization", "omission"]},
+        "transformation": {"type": "string"},
+        "check": {"$ref": "#/$defs/check"},
+        "reference_value": {},
+        "reference_explanation": {"type": "string", "minLength": 10},
+        "synthetic_claim": {"const": true},
+        "real_data": {"const": true}
+      },
+      "allOf": [
+        {"if": {"properties": {"expected_label": {"const": "supported"}}},
+         "then": {"properties": {"error_type": {"const": null}, "transformation": {"const": "none"}}}},
+        {"if": {"properties": {"expected_label": {"enum": ["contradicted", "insufficient_evidence"]}}},
+         "then": {"properties": {"error_type": {"type": "string"}}}},
+        {"if": {"properties": {"error_type": {"const": "omission"}}},
+         "then": {"properties": {"item_type": {"const": "summary"}}}}
+      ]
+    }
+  },
+  "oneOf": [
+    {"type": "array", "items": {"$ref": "#/$defs/packet"}},
+    {"type": "array", "items": {"$ref": "#/$defs/item"}}
+  ]
+}
