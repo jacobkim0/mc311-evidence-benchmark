@@ -45,28 +45,6 @@ Undergraduate research project (DATA-490, American University) testing whether a
 
 ---
 
-## How to rebuild
-
-```bash
-# 1. Environment (Python 3.11)
-conda create -n mc311 python=3.11 -y
-conda activate mc311
-pip install -r requirements.txt
-
-# 2. Socrata app token (recommended for the full download)
-#    Create one at data.montgomerycountymd.gov → Developer Settings
-echo "SOCRATA_APP_TOKEN=your_token" > .env
-
-# 3. Download (about 5 minutes)
-python src/extract.py --test   # 1,000-row check; nothing saved
-python src/extract.py          # full pull → data/raw/ + data/extraction_manifest.json
-
-# 4. Clean, then explore
-#    Open each notebook in VS Code or Jupyter, select the mc311 kernel, and Run All:
-#    notebooks/01_acquire_clean.ipynb  →  data/processed/ and docs/*.csv
-#    notebooks/02_explore.ipynb        →  results/figures/ and results/tables/
-```
-
 The source updates several times a day, so a new download will differ slightly and produce a different hash. The version of record is the snapshot identified in `data/extraction_manifest.json`.
 
 ---
@@ -82,9 +60,7 @@ The source updates several times a day, so a new download will differ slightly a
 
 *Required by Section 5 (Attribution) of the County's Terms of Use:*
 
-> The data made available here has been modified for use from its original source, which is Montgomery County, Maryland. *[Paste the rest of the disclaimer word for word from Section 5 of the Terms of Use.]*
-
-This project is not affiliated with or endorsed by Montgomery County, Maryland.
+> The data made available here has been modified for use from its original source, which is Montgomery County, Maryland. This project is not affiliated with or endorsed by Montgomery County, Maryland.
 
 ---
 
