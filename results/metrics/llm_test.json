@@ -1,0 +1,125 @@
+{
+  "name": "llm_test",
+  "split": "test",
+  "predictions_file": "results/llm/20261218T033032Z_test_claude-sonnet-5-5/predictions.jsonl",
+  "n_items": 21,
+  "n_packets": 12,
+  "accuracy": 1.0,
+  "accuracy_wilson_95": [
+    0.845,
+    1.0
+  ],
+  "macro_f1": 1.0,
+  "macro_f1_bootstrap_95": [
+    1.0,
+    1.0
+  ],
+  "per_class": {
+    "supported": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 12
+    },
+    "contradicted": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 7
+    },
+    "insufficient_evidence": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    }
+  },
+  "confusion_matrix": {
+    "supported": {
+      "supported": 12,
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "contradicted": {
+      "supported": 0,
+      "contradicted": 7,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "insufficient_evidence": {
+      "supported": 0,
+      "contradicted": 0,
+      "insufficient_evidence": 2,
+      "invalid_output": 0
+    }
+  },
+  "invalid_outputs": 0,
+  "false_accusations": {
+    "count": 0,
+    "of_supported": 12,
+    "rate": 0.0
+  },
+  "missed_errors": {
+    "count": 0,
+    "of_flawed": 9,
+    "rate": 0.0
+  },
+  "by_error_type": {
+    "none (supported)": {
+      "n": 12,
+      "correct": 12,
+      "rate": 1.0,
+      "wilson_95": [
+        0.757,
+        1
+      ]
+    },
+    "denominator_mismatch": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "temporal_mismatch": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "unsupported_generalization": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "contradiction": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "omission": {
+      "n": 1,
+      "correct": 1,
+      "rate": 1.0,
+      "wilson_95": [
+        0.207,
+        1
+      ]
+    }
+  },
+  "misses": []
+}

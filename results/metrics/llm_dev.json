@@ -1,0 +1,133 @@
+{
+  "name": "llm_dev",
+  "split": "dev",
+  "predictions_file": "results/llm/20261218T032725Z_dev_claude-sonnet-5-5/predictions.jsonl",
+  "n_items": 37,
+  "n_packets": 20,
+  "accuracy": 0.973,
+  "accuracy_wilson_95": [
+    0.862,
+    0.995
+  ],
+  "macro_f1": 0.94,
+  "macro_f1_bootstrap_95": [
+    0.862,
+    1.0
+  ],
+  "per_class": {
+    "supported": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "contradicted": {
+      "precision": 0.929,
+      "recall": 1.0,
+      "f1": 0.963,
+      "support": 13
+    },
+    "insufficient_evidence": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "support": 4
+    }
+  },
+  "confusion_matrix": {
+    "supported": {
+      "supported": 20,
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "contradicted": {
+      "supported": 0,
+      "contradicted": 13,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "insufficient_evidence": {
+      "supported": 0,
+      "contradicted": 1,
+      "insufficient_evidence": 3,
+      "invalid_output": 0
+    }
+  },
+  "invalid_outputs": 0,
+  "false_accusations": {
+    "count": 0,
+    "of_supported": 20,
+    "rate": 0.0
+  },
+  "missed_errors": {
+    "count": 0,
+    "of_flawed": 17,
+    "rate": 0.0
+  },
+  "by_error_type": {
+    "none (supported)": {
+      "n": 20,
+      "correct": 20,
+      "rate": 1.0,
+      "wilson_95": [
+        0.839,
+        1
+      ]
+    },
+    "contradiction": {
+      "n": 6,
+      "correct": 6,
+      "rate": 1.0,
+      "wilson_95": [
+        0.61,
+        1.0
+      ]
+    },
+    "unsupported_generalization": {
+      "n": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "wilson_95": [
+        0.438,
+        1
+      ]
+    },
+    "omission": {
+      "n": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "wilson_95": [
+        0.438,
+        1
+      ]
+    },
+    "denominator_mismatch": {
+      "n": 2,
+      "correct": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    },
+    "temporal_mismatch": {
+      "n": 3,
+      "correct": 2,
+      "rate": 0.667,
+      "wilson_95": [
+        0.208,
+        0.939
+      ]
+    }
+  },
+  "misses": [
+    {
+      "case_id": "MC311_047",
+      "error_type": "temporal_mismatch",
+      "gold": "insufficient_evidence",
+      "predicted": "contradicted",
+      "claim": "In 2024, 59.3% of Tree Maintenance requests were within the SLA window."
+    }
+  ]
+}

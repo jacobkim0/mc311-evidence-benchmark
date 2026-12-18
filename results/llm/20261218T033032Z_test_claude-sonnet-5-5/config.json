@@ -1,0 +1,21 @@
+{
+  "run_id": "20261218T033032Z_test_claude-sonnet-5-5",
+  "split": "test",
+  "n_items": 21,
+  "model": "claude-sonnet-5-5",
+  "params": {
+    "max_tokens": 400
+  },
+  "prompt_file": "prompts/review_prompt_v1.txt",
+  "prompt_sha256": "509b20c8c8296fa4ce511b80b7ba9214b595fcf01a7e3a5798ff8b1c95e24cbd",
+  "frozen": true,
+  "inference_started_utc": "2026-12-18T03:30:32+00:00",
+  "inference_finished_utc": "2026-12-18T03:31:24+00:00",
+  "sdk_version": "2.22.0",
+  "token_usage": {
+    "input_tokens": 19645,
+    "output_tokens": 3523
+  },
+  "errors_or_invalid_outputs": 0,
+  "cost_note": "compute from token_usage x the provider's published per-token prices on the run date"
+}

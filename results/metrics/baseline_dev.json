@@ -1,0 +1,154 @@
+{
+  "name": "baseline_dev",
+  "split": "dev",
+  "predictions_file": "results/baseline/predictions.jsonl",
+  "n_items": 37,
+  "n_packets": 20,
+  "accuracy": 0.892,
+  "accuracy_wilson_95": [
+    0.753,
+    0.957
+  ],
+  "macro_f1": 0.857,
+  "macro_f1_bootstrap_95": [
+    0.743,
+    0.978
+  ],
+  "per_class": {
+    "supported": {
+      "precision": 0.864,
+      "recall": 0.95,
+      "f1": 0.905,
+      "support": 20
+    },
+    "contradicted": {
+      "precision": 1.0,
+      "recall": 0.846,
+      "f1": 0.917,
+      "support": 13
+    },
+    "insufficient_evidence": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "support": 4
+    }
+  },
+  "confusion_matrix": {
+    "supported": {
+      "supported": 19,
+      "contradicted": 0,
+      "insufficient_evidence": 1,
+      "invalid_output": 0
+    },
+    "contradicted": {
+      "supported": 2,
+      "contradicted": 11,
+      "insufficient_evidence": 0,
+      "invalid_output": 0
+    },
+    "insufficient_evidence": {
+      "supported": 1,
+      "contradicted": 0,
+      "insufficient_evidence": 3,
+      "invalid_output": 0
+    }
+  },
+  "invalid_outputs": 0,
+  "false_accusations": {
+    "count": 1,
+    "of_supported": 20,
+    "rate": 0.05
+  },
+  "missed_errors": {
+    "count": 3,
+    "of_flawed": 17,
+    "rate": 0.176
+  },
+  "by_error_type": {
+    "none (supported)": {
+      "n": 20,
+      "correct": 19,
+      "rate": 0.95,
+      "wilson_95": [
+        0.764,
+        0.991
+      ]
+    },
+    "contradiction": {
+      "n": 6,
+      "correct": 6,
+      "rate": 1.0,
+      "wilson_95": [
+        0.61,
+        1.0
+      ]
+    },
+    "unsupported_generalization": {
+      "n": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "wilson_95": [
+        0.438,
+        1
+      ]
+    },
+    "omission": {
+      "n": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "wilson_95": [
+        0.438,
+        1
+      ]
+    },
+    "denominator_mismatch": {
+      "n": 2,
+      "correct": 1,
+      "rate": 0.5,
+      "wilson_95": [
+        0.095,
+        0.905
+      ]
+    },
+    "temporal_mismatch": {
+      "n": 3,
+      "correct": 1,
+      "rate": 0.333,
+      "wilson_95": [
+        0.061,
+        0.792
+      ]
+    }
+  },
+  "misses": [
+    {
+      "case_id": "MC311_032",
+      "error_type": null,
+      "gold": "supported",
+      "predicted": "insufficient_evidence",
+      "claim": "General Information requests outnumbered Service Request - Fulfillment requests in both 2023 and 2024."
+    },
+    {
+      "case_id": "MC311_037",
+      "error_type": "temporal_mismatch",
+      "gold": "contradicted",
+      "predicted": "supported",
+      "claim": "In 2024, the median closed Tree Maintenance request was open for 21 business days."
+    },
+    {
+      "case_id": "MC311_047",
+      "error_type": "temporal_mismatch",
+      "gold": "insufficient_evidence",
+      "predicted": "supported",
+      "claim": "In 2024, 59.3% of Tree Maintenance requests were within the SLA window."
+    },
+    {
+      "case_id": "MC311_053",
+      "error_type": "denominator_mismatch",
+      "gold": "contradicted",
+      "predicted": "supported",
+      "claim": "District 6 accounted for 23.3% of all Solid Waste requests."
+    }
+  ]
+}
