@@ -9,20 +9,6 @@ Undergraduate research project (DATA-490, American University) testing whether a
 
 ---
 
-## Status
-
-| Stage | Status |
-|---|---|
-| Week 1: source inspection, scope, data dictionary | ✅ Done |
-| Week 2: extraction, cleaning, quality report, exploration | ✅ Done |
-| Week 3–4: benchmark schema, evidence packets, labeled claims | ⏳ In progress |
-| Week 5–6: deterministic baseline, frozen prompt, LLM evaluation | ⬜ Planned |
-| Week 7–8: results, report, presentation, handover | ⬜ Planned |
-
-**Data so far:** 1,070,366 requests opened in 2023–2024. 0 duplicates, 0 invalid dates, 0 rows removed; 99.6% closed at extraction. See [`docs/data_source.md`](docs/data_source.md).
-
----
-
 ## Repository layout
 
 | Path | Contents |
@@ -71,4 +57,4 @@ The source updates several times a day, so a new download will differ slightly a
 - No external LLM calls involving the data until the supervisor approves the data-handling plan. Only aggregated evidence packets are ever sent.
 - At prediction time, the LLM never sees `expected_label` or `reference_explanation`.
 - The test set is split by **evidence packet** and fixed before any prompt refinement.
-- All generative-AI assistance is disclosed in `docs/contributions_log.md`.
+- All generative-AI assistance is disclosed in `docs/contributions_log.md`. 
